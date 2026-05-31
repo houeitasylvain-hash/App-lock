@@ -1,33 +1,26 @@
 name: Générer un APK
-
 on:
   push:
-    branches: [ principal, main ]
-
+    branches: [principal, main]
 jobs:
   construire:
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v4
-
       - name: Installer Java
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '17'
-
       - name: Installer Flutter
         uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.22.0'
-
       - name: Dépendances
         run: flutter pub get
-
       - name: Build APK
         run: flutter build apk --release
-
       - name: Sauvegarder APK
         uses: actions/upload-artifact@v4
         with:
